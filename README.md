@@ -10,14 +10,14 @@ W katalogu repozytorium uruchom:
 python3 -m http.server 3000 --bind 0.0.0.0 --directory public
 ```
 
-Na tej samej maszynie strona odpowiada pod adresem `http://localhost:3000`.
+Na tej samej maszynie strona odpowiada pod adresem `http://localhost:3000`. Przekierowanie zakupu działa w Netlify lub w lokalnym podglądzie `netlify dev`.
 
-## Uruchomienie sprzedaży
+## Ustawienia sprzedaży
 
-1. Dodaj produkt cyfrowy w Naffy, Easycart lub innej platformie z płatnościami i automatycznym dostarczaniem produktów cyfrowych. Prześlij tam pełny PDF jako plik dostępny dla kupujących.
-2. W pliku [public/sprzedaz.js](public/sprzedaz.js) uzupełnij `linkKoszyka` adresem HTTPS gotowego koszyka, `cenaWGroszach` ceną w groszach i `sposobDostawy` potwierdzonym opisem odbioru pliku. Wszystkie przyciski „Kup teraz” prowadzą do koszyka, gdy te trzy wartości są uzupełnione. W trybie demonstracyjnym strona nie wysyła zamówień ani nie przyjmuje danych płatniczych.
-3. Uzupełnij w tym samym pliku dane sprzedawcy, e-mail oraz adresy HTTPS regulaminu, polityki prywatności i informacji o prawach konsumenta.
-4. Sprawdź zgodność ceny na stronie i w koszyku. Zweryfikuj płatność, potwierdzenie i pobranie pełnego PDF-u w trybie testowym dostawcy przed opublikowaniem oferty.
+1. Wszystkie przyciski „Kup teraz” prowadzą do `/kup`. Adres oferty Naffy możesz zmienić w regule w pliku [public/_redirects](public/_redirects).
+2. Cenę wyświetlaną obok przycisku ustawiasz w [public/index.html](public/index.html) w elemencie `#cena`. Utrzymuj ją zgodną z ceną w Naffy.
+3. Pełny PDF, płatności i dostawę skonfiguruj w Naffy. Tam zweryfikuj potwierdzenie zakupu i możliwość pobrania pliku.
+4. W pliku [public/sprzedaz.js](public/sprzedaz.js) możesz podać dane sprzedawcy, e-mail i adresy HTTPS dokumentów. Stopka wyświetla uzupełnione pozycje.
 
 ## Publikacja
 

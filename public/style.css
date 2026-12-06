@@ -296,7 +296,6 @@ details[open] .accordion-icon { mask-image: linear-gradient(#000 0 0); mask-size
 .offer-copy .check-list { margin: 17px 0 18px; font-size: .95rem; }
 .offer-copy .check-list li::before { background: #d5bcff; }
 .offer-copy .price { color: #fff; font-weight: 800; font-size: 1.25rem; margin-bottom: 12px; }
-.offer-copy .price.is-set { font-size: 2.2rem; }
 .button-light { background: #e8d9ff; color: #271742; }
 .button-light:hover { background: #fff; }
 .offer-copy .sale-note { margin-top: 12px; font-size: .84rem; max-width: 410px; }
@@ -304,11 +303,9 @@ details[open] .accordion-icon { mask-image: linear-gradient(#000 0 0); mask-size
 .footer { background: var(--paper); border-top: 1px solid var(--line); padding-block: 36px; }
 .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 22px; }
 .footer h2 { font-size: 1rem; letter-spacing: -.015em; margin-bottom: 11px; }
-.footer p, .legal, .legal-link { color: var(--muted); font-size: .88rem; }
+.footer p, .legal-link { color: var(--muted); font-size: .88rem; }
 .footer .brand + p { margin-top: 9px; }
-.legal summary { cursor: pointer; padding: 2px 0; }
-.legal summary:hover, .legal-link:hover { color: var(--purple-dark); }
-.legal p { padding-left: 13px; }
+.legal-link:hover { color: var(--purple-dark); }
 .legal-link { display: block; width: fit-content; padding: 2px 0; }
 
 .dialog { border: 1px solid var(--line); border-radius: 18px; color: var(--ink); padding: 0; width: min(690px, calc(100% - 24px)); max-height: calc(100dvh - 26px); box-shadow: 0 18px 65px #1d102850; }
@@ -320,10 +317,6 @@ details[open] .accordion-icon { mask-image: linear-gradient(#000 0 0); mask-size
 .sample-scroll img { margin-inline: auto; height: auto; }
 .dialog-nav { display: flex; justify-content: center; gap: 18px; align-items: center; padding: 8px; font-size: .89rem; flex-shrink: 0; }
 .dialog-nav button:disabled { opacity: .43; cursor: default; }
-.demo-dialog { width: min(470px, calc(100% - 24px)); padding: 9px 22px 22px; }
-.demo-dialog .dialog-top { padding-inline: 0; }
-.demo-dialog p { color: var(--muted); margin-bottom: 18px; }
-.demo-dialog .button { align-self: start; }
 body:has(dialog[open]) { overflow: hidden; }
 .reveal.is-pending { opacity: 0; transform: translateY(17px); }
 .reveal.is-visible { transition: opacity .55s ease, transform .55s ease; opacity: 1; transform: translateY(0); }

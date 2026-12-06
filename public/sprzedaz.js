@@ -1,8 +1,5 @@
-// Wklej link HTTPS do gotowego koszyka Naffy, Easycart lub innej platformy.
+// Dane sprzedawcy i odnośniki umieszczane w stopce.
 window.ustawieniaSprzedazy = {
-  linkKoszyka: "",
-  cenaWGroszach: null,
-  sposobDostawy: "",
   daneSprzedawcy: "",
   emailSprzedawcy: "",
   termsUrl: "",

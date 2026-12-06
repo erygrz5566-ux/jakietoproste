@@ -33,7 +33,7 @@
         <a href="#podglad">Podgląd</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="button button-small header-buy" href="#zakup" data-buy>Kup teraz <span class="icon i-arrow" aria-hidden="true"></span></a>
+      <a class="button button-small header-buy" href="/kup">Kup teraz <span class="icon i-arrow" aria-hidden="true"></span></a>
     </div>
   </header>
 
@@ -46,7 +46,7 @@
           <p class="hero-subtitle">Uporządkuj faktury w swojej firmie.</p>
           <p class="hero-text">Praktyczny przewodnik na 2027 rok. Dowiedz się, jak wystawiać i odbierać faktury, pilnować płatności i działać, gdy pojawi się błąd lub zabraknie internetu.</p>
           <div class="hero-actions">
-            <a class="button" href="#zakup" data-buy>Kup teraz <span class="icon i-arrow" aria-hidden="true"></span></a>
+            <a class="button" href="/kup">Kup teraz <span class="icon i-arrow" aria-hidden="true"></span></a>
             <a class="button button-secondary" href="#podglad">Zajrzyj do środka <span class="icon i-down" aria-hidden="true"></span></a>
           </div>
         </div>
@@ -207,9 +207,9 @@
             <li>6 szablonów, w tym rejestry i wzory wiadomości</li>
             <li>Plan wdrożenia na 30 dni</li>
           </ul>
-          <p class="price" id="cena">[Cena do uzupełnienia] zł</p>
-          <a class="button button-light" href="#status-sprzedazy" data-buy data-offer-buy>Kup teraz <span class="icon i-arrow" aria-hidden="true"></span></a>
-          <p class="sale-note" id="status-sprzedazy" tabindex="-1">Wersja demonstracyjna. Płatności są wyłączone. Sposób dostawy pliku zostanie potwierdzony przed uruchomieniem sprzedaży.</p>
+          <p class="price" id="cena">39,99&nbsp;zł</p>
+          <a class="button button-light" href="/kup">Kup teraz <span class="icon i-arrow" aria-hidden="true"></span></a>
+          <p class="sale-note">Płatność i dostęp do e-booka obsługuje Naffy.</p>
         </div>
       </div>
     </section>
@@ -222,7 +222,7 @@
         </div>
         <div class="accordion reveal">
           <details><summary>W jakim formacie jest e-book?<span class="accordion-icon icon i-plus" aria-hidden="true"></span></summary><p>Otrzymasz jeden plik PDF w formacie A4. Publikacja ma 30 stron.</p></details>
-          <details><summary>Jak otrzymam e-booka po zakupie?<span class="accordion-icon icon i-plus" aria-hidden="true"></span></summary><p id="dostawa">Sprzedaż nie jest jeszcze uruchomiona. Sposób dostawy pliku zostanie potwierdzony przed uruchomieniem sprzedaży.</p></details>
+          <details><summary>Jak otrzymam e-booka po zakupie?<span class="accordion-icon icon i-plus" aria-hidden="true"></span></summary><p>Po opłaceniu zamówienia w Naffy postępuj zgodnie z instrukcją w potwierdzeniu zakupu, aby pobrać plik PDF.</p></details>
           <details><summary>Czy mogę czytać na telefonie?<span class="accordion-icon icon i-plus" aria-hidden="true"></span></summary><p>Tak. PDF można otworzyć na telefonie, tablecie i komputerze. Na małym ekranie możesz powiększyć tekst i tabele.</p></details>
           <details><summary>Czy potrzebuję specjalnego programu?<span class="accordion-icon icon i-plus" aria-hidden="true"></span></summary><p>Do czytania wystarczy przeglądarka lub dowolny czytnik PDF. Nie potrzebujesz konta w KSeF, żeby otworzyć publikację.</p></details>
           <details><summary>Czy e-book jest odpowiedni dla początkujących?<span class="accordion-icon icon i-plus" aria-hidden="true"></span></summary><p>Tak. Zaczyna od podstaw, doboru narzędzia i zasad dostępu. Dalej prowadzi przez typowe zakupy, sprzedaż, korekty i pracę offline.</p></details>
@@ -238,16 +238,16 @@
         <a class="brand" href="#start"><span class="brand-mark"><span class="icon i-file" aria-hidden="true"></span></span><span>KSeF <b>bez chaosu</b></span></a>
         <p>Praktyczny przewodnik dla JDG i mikrofirm w Polsce.</p>
       </div>
-      <div>
+      <div id="dane-sprzedawcy" hidden>
         <h2>Sprzedawca i kontakt</h2>
-        <p id="sprzedawca">Dane sprzedawcy do uzupełnienia</p>
-        <p id="kontakt">Kontakt do uzupełnienia</p>
+        <p id="sprzedawca" hidden></p>
+        <p id="kontakt" hidden></p>
       </div>
-      <div>
+      <div id="informacje-dla-kupujacych" hidden>
         <h2>Informacje dla kupujących</h2>
-        <details class="legal" data-legal="termsUrl"><summary>Regulamin sklepu</summary><p>Do uzupełnienia przez sprzedawcę.</p></details>
-        <details class="legal" data-legal="privacyUrl"><summary>Polityka prywatności</summary><p>Do uzupełnienia przez sprzedawcę.</p></details>
-        <details class="legal" data-legal="consumerUrl"><summary>Prawa konsumenta</summary><p>Do uzupełnienia przez sprzedawcę.</p></details>
+        <a class="legal-link" data-legal="termsUrl" hidden>Regulamin sklepu</a>
+        <a class="legal-link" data-legal="privacyUrl" hidden>Polityka prywatności</a>
+        <a class="legal-link" data-legal="consumerUrl" hidden>Prawa konsumenta</a>
       </div>
     </div>
   </footer>
@@ -266,14 +266,6 @@
       <button type="button" class="icon-button" id="sample-next" aria-label="Następna strona"><span class="icon i-next" aria-hidden="true"></span></button>
       <button type="button" class="icon-button" id="sample-zoom" aria-label="Powiększenie strony" aria-pressed="false"><span class="icon i-search" aria-hidden="true"></span></button>
     </div>
-  </dialog>
-  <dialog class="dialog demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
-    <header class="dialog-top">
-      <h2 id="demo-title">Sprzedaż jest jeszcze nieaktywna</h2>
-      <form method="dialog"><button class="icon-button" autofocus aria-label="Zamknij komunikat"><span class="icon i-close" aria-hidden="true"></span></button></form>
-    </header>
-    <p>To wersja demonstracyjna. Sprzedawca musi jeszcze uzupełnić cenę, koszyk i sposób dostawy pliku.</p>
-    <a class="button" href="#podglad" id="demo-sample">Zobacz przykładowe strony <span class="icon i-arrow" aria-hidden="true"></span></a>
   </dialog>
 </body>
 </html>

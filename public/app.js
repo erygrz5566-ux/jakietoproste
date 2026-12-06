@@ -114,41 +114,27 @@ function secureUrl(value) {
 }
 
 const sale = window.ustawieniaSprzedazy ?? {};
-const checkout = secureUrl(sale.linkKoszyka);
-const price = document.querySelector("#cena");
-const hasPrice = Number.isSafeInteger(sale.cenaWGroszach) && sale.cenaWGroszach > 0;
-const delivery = sale.sposobDostawy?.trim();
-if (hasPrice) {
-  price.textContent = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(sale.cenaWGroszach / 100);
-  price.classList.add("is-set");
+const sellerDetails = document.querySelector("#dane-sprzedawcy");
+if (sale.daneSprzedawcy?.trim()) {
+  const seller = document.querySelector("#sprzedawca");
+  seller.textContent = sale.daneSprzedawcy;
+  seller.hidden = false;
+  sellerDetails.hidden = false;
 }
-if (checkout && hasPrice && delivery) {
-  for (const button of document.querySelectorAll("[data-buy]")) button.href = checkout;
-  document.querySelector("#status-sprzedazy").textContent = delivery;
-  document.querySelector("#dostawa").textContent = delivery;
-} else {
-  const demo = document.querySelector("#demo-dialog");
-  if (typeof demo.showModal === "function") {
-    document.querySelector("[data-offer-buy]").addEventListener("click", (event) => {
-      event.preventDefault();
-      demo.showModal();
-    });
-    document.querySelector("#demo-sample").addEventListener("click", () => demo.close());
-  }
-}
-if (sale.daneSprzedawcy?.trim()) document.querySelector("#sprzedawca").textContent = sale.daneSprzedawcy;
 if (/^[^\s@?]+@[^\s@?]+\.[^\s@?]+$/.test(sale.emailSprzedawcy ?? "")) {
   const link = document.createElement("a");
   link.textContent = sale.emailSprzedawcy;
   link.href = "mailto:" + sale.emailSprzedawcy;
-  document.querySelector("#kontakt").replaceChildren(link);
+  const contact = document.querySelector("#kontakt");
+  contact.replaceChildren(link);
+  contact.hidden = false;
+  sellerDetails.hidden = false;
 }
-for (const details of document.querySelectorAll("[data-legal]")) {
-  const url = secureUrl(sale[details.dataset.legal]);
+const buyerInfo = document.querySelector("#informacje-dla-kupujacych");
+for (const link of buyerInfo.querySelectorAll("[data-legal]")) {
+  const url = secureUrl(sale[link.dataset.legal]);
   if (!url) continue;
-  const link = document.createElement("a");
   link.href = url;
-  link.textContent = details.querySelector("summary").textContent;
-  link.className = "legal-link";
-  details.replaceWith(link);
+  link.hidden = false;
+  buyerInfo.hidden = false;
 }
